@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="goBack()">
+        Volver
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ book?.title || 'Detalle del libro' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <app-state-message 
+    *ngIf="loading" 
+    type="loading" 
+    message="Cargando detalles del libro...">
+  </app-state-message>
+
+  <app-state-message 
+    *ngIf="errorMsg" 
+    type="error" 
+    [message]="errorMsg">
+  </app-state-message>
+
+  <ion-card *ngIf="book && !loading">
+    <div class="cover-container">
+      <ion-img 
+        *ngIf="getCoverUrl() && !imageError" 
+        [src]="getCoverUrl()!" 
+        alt="Portada del libro"
+        (ionError)="onImageError($event)">
+      </ion-img>
+      <div *ngIf="!getCoverUrl() || imageError" class="cover-placeholder">
+        <ion-icon name="book-outline"></ion-icon>
+        <span>Sin portada disponible</span>
+      </div>
+    </div>
+    <ion-card-header>
+      <ion-card-title>{{ book.title }}</ion-card-title>
+      <ion-card-subtitle *ngIf="book.authors && book.authors.length > 0">
+        {{ book.authors.join(', ') }}
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div *ngIf="book.publishYear" class="detail-item">
+        <ion-label>
+          <strong>Año de publicación:</strong> {{ book.publishYear }}
+        </ion-label>
+      </div>
+      <div *ngIf="book.description" class="detail-item description">
+        <ion-label>
+          <strong>Descripción:</strong>
+          <p>{{ book.description }}</p>
+        </ion-label>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="book && !loading && lists.length > 0">
+    <ion-card-header>
+      <ion-card-title>Agregar a lista personalizada</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Seleccionar lista</ion-label>
+        <ion-select [(ngModel)]="selectedListId" placeholder="Selecciona una lista">
+          <ion-select-option *ngFor="let list of lists" [value]="list.id">
+            {{ list.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-button 
+        expand="block" 
+        (click)="addToList()" 
+        [disabled]="!selectedListId || adding">
+        <span *ngIf="!adding">Agregar a lista</span>
+        <span *ngIf="adding">Agregando...</span>
+      </ion-button>
+      <ion-text color="success" *ngIf="successMsg">
+        <p>{{ successMsg }}</p>
+      </ion-text>
+      <ion-text color="danger" *ngIf="errorMsg">
+        <p>{{ errorMsg }}</p>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="book && !loading && lists.length === 0">
+    <ion-card-content>
+      <ion-text color="medium">
+        <p>No hay listas personalizadas. Crea una lista desde la pestaña "Listas" para agregar libros.</p>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

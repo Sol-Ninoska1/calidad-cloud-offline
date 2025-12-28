@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="goBack()">
+        Volver
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Búsqueda</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-searchbar
+    [(ngModel)]="searchTerm"
+    placeholder="Buscar libros..."
+    (ionInput)="onSearch($event)"
+    (ionClear)="resetSearch()"
+    debounce="300">
+  </ion-searchbar>
+
+  <!-- Mensaje de error -->
+  <app-state-message 
+    *ngIf="error" 
+    type="error" 
+    [message]="error">
+  </app-state-message>
+
+  <!-- Estado de carga -->
+  <app-state-message 
+    *ngIf="loading && books.length === 0" 
+    type="loading" 
+    message="Buscando libros...">
+  </app-state-message>
+
+  <!-- Sin resultados -->
+  <app-state-message 
+    *ngIf="hasSearched && !loading && books.length === 0 && !error" 
+    type="empty" 
+    message="No se encontraron libros. Intenta con otro término de búsqueda.">
+  </app-state-message>
+
+  <!-- Lista de libros -->
+  <div *ngIf="books.length > 0">
+    <app-book-card
+      *ngFor="let book of books"
+      [book]="book"
+      (click)="openDetail(book)">
+    </app-book-card>
+
+    <!-- Infinite scroll -->
+    <ion-infinite-scroll threshold="100px" (ionInfinite)="loadMore($event)">
+      <ion-infinite-scroll-content
+        loadingSpinner="bubbles"
+        loadingText="Cargando más libros...">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+</ion-content>
+

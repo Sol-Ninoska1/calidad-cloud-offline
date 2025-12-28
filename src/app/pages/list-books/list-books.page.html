@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="goBack()">
+        Volver
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Lista: {{ list?.name || 'Sin nombre' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <app-state-message 
+    *ngIf="loading" 
+    type="loading" 
+    message="Cargando libros...">
+  </app-state-message>
+
+  <app-state-message 
+    *ngIf="!loading && books.length === 0" 
+    type="empty" 
+    message="Esta lista está vacía. Agrega libros desde el detalle de un libro.">
+  </app-state-message>
+
+  <div *ngIf="!loading && books.length > 0">
+    <ion-text color="medium">
+      <p class="books-header">Libros guardados en esta lista</p>
+    </ion-text>
+    
+    <ion-item *ngFor="let book of books" class="book-item" lines="full">
+     
+      <app-book-card [book]="book" (click)="openDetail(book)"></app-book-card>
+      <ion-button 
+        slot="end"
+        fill="clear" 
+        color="danger" 
+        (click)="removeBook(book); $event.stopPropagation()">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </div>
+</ion-content>
+

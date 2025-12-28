@@ -1,0 +1,46 @@
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="goBack()">
+        Volver
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Libros de {{ genreName }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <app-state-message 
+    *ngIf="loading && books.length === 0" 
+    type="loading" 
+    message="Cargando libros...">
+  </app-state-message>
+
+  <app-state-message 
+    *ngIf="!loading && books.length === 0 && !genreId" 
+    type="error" 
+    message="Error: No se especificó un género">
+  </app-state-message>
+
+  <app-state-message 
+    *ngIf="!loading && books.length === 0 && genreId" 
+    type="empty" 
+    message="No hay libros para este género">
+  </app-state-message>
+
+  <div *ngIf="books.length > 0">
+    <app-book-card
+      *ngFor="let book of books"
+      [book]="book"
+      (click)="openDetail(book)">
+    </app-book-card>
+
+    <ion-infinite-scroll threshold="100px" (ionInfinite)="loadBooks($event)">
+      <ion-infinite-scroll-content
+        loadingSpinner="bubbles"
+        loadingText="Cargando más libros...">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+</ion-content>

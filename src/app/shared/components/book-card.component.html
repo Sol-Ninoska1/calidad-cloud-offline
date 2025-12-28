@@ -1,0 +1,30 @@
+<ion-card *ngIf="book" button>
+  <div class="cover-container">
+    <ion-img 
+      *ngIf="book.coverId" 
+      [src]="'https://covers.openlibrary.org/b/id/' + book.coverId + '-M.jpg'" 
+      alt="Portada del libro"
+      (ionError)="onImageError($event)">
+    </ion-img>
+    <div *ngIf="!book.coverId || imageError" class="cover-placeholder">
+      <ion-icon name="book-outline"></ion-icon>
+      <span>Sin portada</span>
+    </div>
+  </div>
+  <div class="detail-container">
+  <ion-card-header>
+    <ion-card-title class="book-title">{{ book.title }}</ion-card-title>
+    <ion-card-subtitle class="book-info" *ngIf="book.authors && book.authors.length > 0">
+      {{ book.authors.join(', ') }}
+    </ion-card-subtitle>
+  </ion-card-header>
+  <ion-card-content>
+    <div *ngIf="book.publishYear" class="book-info">
+      <strong>Año:</strong> {{ book.publishYear }}
+    </div>
+    <div *ngIf="book.genre" class="book-info">
+      <strong>Género:</strong> {{ book.genre }}
+    </div>
+  </ion-card-content>
+  </div>
+</ion-card>

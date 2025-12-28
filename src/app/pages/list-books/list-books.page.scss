@@ -1,0 +1,16 @@
+.books-header {
+  font-size: 1em;
+  font-weight: 500;
+  margin: 16px 0;
+  padding: 0 16px;
+  display: block;
+}
+
+.book-item {
+  margin-bottom: 8px;
+  
+  app-book-card {
+    flex: 1;
+  }
+}
+

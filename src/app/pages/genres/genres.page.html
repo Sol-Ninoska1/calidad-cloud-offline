@@ -1,0 +1,22 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="goBack()">
+        Volver
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Géneros Literarios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item
+      button
+      *ngFor="let genre of genres"
+      (click)="openGenre(genre)"
+    >
+      {{ genre.name }}
+    </ion-item>
+  </ion-list>
+</ion-content>

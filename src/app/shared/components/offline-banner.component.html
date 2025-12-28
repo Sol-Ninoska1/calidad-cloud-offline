@@ -1,0 +1,12 @@
+<div *ngIf="isOffline" class="offline-banner-container">
+  <ion-item 
+    color="warning" 
+    lines="none"
+    class="offline-banner">
+    <ion-icon [src]="cloudOfflineIcon" slot="start"></ion-icon>
+    <ion-label>
+      <h2>Modo Offline</h2>
+      <p>Mostrando datos guardados localmente</p>
+    </ion-label>
+  </ion-item>
+</div>

@@ -1,0 +1,28 @@
+.offline-banner-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  width: 100%;
+}
+
+.offline-banner {
+  margin: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 48px;
+  margin-top: 44px;
+  width: 100%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.offline-toggle-btn {
+  --padding-start: 8px;
+  --padding-end: 8px;
+}
+
+.offline-toggle-btn ion-icon {
+  font-size: 32px; 
+  color: rgb(6, 192, 6);
+}

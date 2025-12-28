@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button (click)="goBack()">
+        Volver
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Listas Personalizadas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-text color="medium">
+    <p class="storage-info">Las listas personalizadas se almacenan localmente en tu dispositivo.</p>
+  </ion-text>
+  
+  <form (ngSubmit)="addList()">
+    <ion-item>
+      <ion-input 
+        [(ngModel)]="newListName" 
+        name="newListName"
+        [disabled]="lists.length >= 3"
+        placeholder="Ingrese el nombre de la lista">
+      </ion-input>
+    </ion-item>
+    <ion-text color="medium" *ngIf="lists.length >= 3">
+      <p>Máximo de 3 listas alcanzado. Elimina una lista para crear otra.</p>
+    </ion-text>
+    <ion-button 
+      expand="block" 
+      type="submit"
+      [disabled]="lists.length >= 3">
+      Agregar Lista
+    </ion-button>
+    <ion-text color="danger" *ngIf="errorMsg">{{ errorMsg }}</ion-text>
+  </form>
+
+  <app-state-message *ngIf="loading" type="loading" message="Cargando listas..."></app-state-message>
+  <app-state-message *ngIf="!loading && lists.length === 0" type="empty" message="No hay listas personalizadas"></app-state-message>
+
+  <ion-list *ngIf="!loading && lists.length > 0">
+    <ion-item *ngFor="let list of lists">
+      <ion-label *ngIf="editingId !== list.id" (click)="viewListBooks(list.id)">
+        <h2>{{ list.name }}</h2>
+        <p>Toca para ver libros</p>
+      </ion-label>
+      <ion-input 
+        *ngIf="editingId === list.id"
+        [(ngModel)]="editingName"
+        placeholder="Nombre de la lista">
+      </ion-input>
+      <ion-buttons slot="end">
+        <ion-button 
+          *ngIf="editingId !== list.id"
+          fill="clear" 
+          (click)="startEditing(list)">
+          <ion-icon name="create-outline"></ion-icon>
+        </ion-button>
+        <ion-button 
+          *ngIf="editingId === list.id"
+          fill="clear" 
+          color="success"
+          (click)="saveEditing(list.id)">
+          <ion-icon name="checkmark-outline"></ion-icon>
+        </ion-button>
+        <ion-button 
+          *ngIf="editingId === list.id"
+          fill="clear" 
+          color="medium"
+          (click)="cancelEditing()">
+          <ion-icon name="close-outline"></ion-icon>
+        </ion-button>
+        <ion-button 
+          *ngIf="editingId !== list.id"
+          fill="clear" 
+          color="danger" 
+          (click)="deleteList(list.id)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
+  </ion-list>
+</ion-content>

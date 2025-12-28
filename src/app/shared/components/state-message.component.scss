@@ -1,0 +1,15 @@
+.state-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #666;
+  margin: 2em 0;
+}
+ion-spinner {
+  margin-bottom: 10px;
+}
+ion-icon {
+  font-size: 2em;
+  margin-bottom: 10px;
+}

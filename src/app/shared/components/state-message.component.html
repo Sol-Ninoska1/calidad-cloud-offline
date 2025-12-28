@@ -1,0 +1,6 @@
+<div class="state-message" [ngClass]="type">
+  <ion-spinner *ngIf="type === 'loading'"></ion-spinner>
+  <ion-icon *ngIf="type === 'error'" name="alert-circle-outline"></ion-icon>
+  <ion-icon *ngIf="type === 'empty'" name="search-outline"></ion-icon>
+  <span>{{ message }}</span>
+</div>
