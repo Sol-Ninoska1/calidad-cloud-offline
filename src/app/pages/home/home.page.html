@@ -4,14 +4,20 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding home-content">
+<ion-content fullscreen class="home-content">
   <div class="welcome-container">
-   <img src="assets/images/book.png" alt="Logo" class="logo">
-    <div class="actions">
-      <ion-button expand="block" (click)="goToGenres()" color="secondary">
-        Explorar géneros Literarios
-        <ion-icon class="book-icon" name="book-outline"></ion-icon>
-      </ion-button>
-    </div>
+    <ion-img
+      src="assets/images/book.png"
+      class="logo"
+    ></ion-img>
+
+    <ion-button
+      expand="block"
+      color="secondary"
+      (click)="goToGenres()"
+    >
+      Explorar géneros literarios
+      <ion-icon slot="end" name="book-outline"></ion-icon>
+    </ion-button>
   </div>
 </ion-content>

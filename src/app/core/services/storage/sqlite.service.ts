@@ -41,12 +41,16 @@ export class SqliteService {
       console.log(`[SQLite] Inicializando en plataforma: ${this.platform}`);
       
       if (this.platform === 'web') {
-        // Verificar si el elemento jeep-sqlite existe, si no, crearlo
-        let jeepSqliteElement = document.querySelector('jeep-sqlite');
+        // Verificar si el elemento jeep-sqlite existe, si no, crearlo y configurarlo
+        let jeepSqliteElement = document.querySelector('jeep-sqlite') as any;
         if (!jeepSqliteElement) {
           jeepSqliteElement = document.createElement('jeep-sqlite');
+          (jeepSqliteElement as any).setAttribute('wasm-path', '/assets');
+          (jeepSqliteElement as any).setAttribute('auto-save', 'true');
           document.body.appendChild(jeepSqliteElement);
         }
+        // Esperar a que el elemento esté definido
+        await customElements.whenDefined('jeep-sqlite');
         await this.sqlite.initWebStore();
       }
 
@@ -71,11 +75,6 @@ export class SqliteService {
       
       await this.createTables();
       console.log(`[SQLite] Tablas creadas/verificadas`);
-
-      // Guardar en store para web
-      if (this.platform === 'web') {
-        await this.sqlite.saveToStore(this.dbName);
-      }
 
       this.initialized = true;
       console.log(`[SQLite] Inicialización completada exitosamente`);
