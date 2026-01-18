@@ -7,9 +7,15 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:prod": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint"
+    "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
+    "lint": "ng lint",
+    "sync:ios": "npm run build && npx cap sync ios",
+    "open:ios": "npx cap open ios",
+    "sync:android": "npm run build && npx cap sync android",
+    "open:android": "npx cap open android"
   },
   "private": true,
   "dependencies": {
