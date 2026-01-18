@@ -33,12 +33,13 @@ export class SqliteService {
   }
 
   async init(): Promise<void> {
-    if (this.initialized) {
+    if (this.initialized && this.db) {
       return;
     }
 
     try {
-      // Para web, necesitamos asegurar que el elemento jeep-sqlite esté en el DOM
+      console.log(`[SQLite] Inicializando en plataforma: ${this.platform}`);
+      
       if (this.platform === 'web') {
         // Verificar si el elemento jeep-sqlite existe, si no, crearlo
         let jeepSqliteElement = document.querySelector('jeep-sqlite');
@@ -51,14 +52,25 @@ export class SqliteService {
 
       // Verificar si ya existe una conexión
       const isConn = await this.sqlite.isConnection(this.dbName, false);
+      console.log(`[SQLite] Conexión existente: ${isConn.result}`);
+      
       if (isConn.result) {
         this.db = await this.sqlite.retrieveConnection(this.dbName, false);
+        console.log(`[SQLite] Conexión recuperada`);
       } else {
         this.db = await this.sqlite.createConnection(this.dbName, false, 'no-encryption', 1, false);
+        console.log(`[SQLite] Nueva conexión creada`);
+      }
+
+      if (!this.db) {
+        throw new Error('No se pudo crear la conexión a la base de datos');
       }
 
       await this.db.open();
+      console.log(`[SQLite] Base de datos abierta`);
+      
       await this.createTables();
+      console.log(`[SQLite] Tablas creadas/verificadas`);
 
       // Guardar en store para web
       if (this.platform === 'web') {
@@ -66,7 +78,11 @@ export class SqliteService {
       }
 
       this.initialized = true;
+      console.log(`[SQLite] Inicialización completada exitosamente`);
     } catch (error) {
+      console.error('[SQLite] Error en init:', error);
+      this.initialized = false;
+      this.db = null as any;
       throw error;
     }
   }
@@ -99,8 +115,13 @@ export class SqliteService {
   }
 
   private async ensureConnection(): Promise<void> {
-    if (!this.db) {
+    if (!this.initialized || !this.db) {
       await this.init();
+    }
+    
+    // Verificar que la conexión esté realmente abierta
+    if (!this.db) {
+      throw new Error('La conexión a la base de datos no está disponible');
     }
   }
 
@@ -254,9 +275,9 @@ export class SqliteService {
   }
 
   async getLists(): Promise<CustomList[]> {
-    await this.ensureConnection();
-    const query = `SELECT * FROM lists ORDER BY name;`;
     try {
+      await this.ensureConnection();
+      const query = `SELECT * FROM lists ORDER BY name;`;
       const result = await this.db.query(query);
       
       if (!result.values || result.values.length === 0) {
@@ -277,6 +298,7 @@ export class SqliteService {
       
       return lists;
     } catch (error) {
+      console.error('Error en getLists:', error);
       return [];
     }
   }

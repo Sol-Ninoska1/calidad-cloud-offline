@@ -25,17 +25,32 @@ export class BooksLocalService {
     limit = 10,
     offset = 0
   ): Promise<Book[]> {
-    await this.sqliteService.init();
-    return await this.sqliteService.getBooksByGenre(genre, limit, offset);
+    try {
+      await this.sqliteService.init();
+      return await this.sqliteService.getBooksByGenre(genre, limit, offset);
+    } catch (error) {
+      console.error('[BooksLocalService] Error en getBooksByGenre:', error);
+      return [];
+    }
   }
 
   async searchBooks(term: string, limit = 10, offset = 0): Promise<Book[]> {
-    await this.sqliteService.init();
-    return await this.sqliteService.searchBooks(term, limit, offset);
+    try {
+      await this.sqliteService.init();
+      return await this.sqliteService.searchBooks(term, limit, offset);
+    } catch (error) {
+      console.error('[BooksLocalService] Error en searchBooks:', error);
+      return [];
+    }
   }
 
   async getBookByKey(key: string): Promise<Book | null> {
-    await this.sqliteService.init();
-    return await this.sqliteService.getBookByKey(key);
+    try {
+      await this.sqliteService.init();
+      return await this.sqliteService.getBookByKey(key);
+    } catch (error) {
+      console.error('[BooksLocalService] Error en getBookByKey:', error);
+      return null;
+    }
   }
 }
